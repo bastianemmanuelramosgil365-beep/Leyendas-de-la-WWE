@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Leyenda Mexicana WWE</title>
+<style>
+:root{
+  --bg:#0D0D12;
+  --surface:#15151E;
+  --surface2:#1D1D2A;
+  --border:#2A2A3B;
+  --gold:#D4AF37;
+  --gold-soft:#F0D375;
+  --crimson:#CE1126;
+  --emerald:#006847;
+  --text:#F5F5F7;
+  --muted:#A7A7BC;
+  --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.5;overflow-x:hidden;}
+body{padding-bottom:84px;}
+
+/* Header */
+.app-header{
+  position:sticky;top:0;z-index:40;
+  background:rgba(13,13,18,0.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:12px 16px;display:flex;align-items:center;gap:12px;
+}
+.tricolor-bar{height:3px;background:linear-gradient(90deg,var(--emerald) 0 33%,#FFFFFF 33% 66%,var(--crimson) 66% 100%);position:sticky;top:0;z-index:45;}
+.header-icon{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--gold);object-fit:cover;flex-shrink:0;box-shadow:0 0 12px rgba(212,175,55,0.28);}
+.header-text h1{margin:0;font-size:1.05rem;font-weight:800;letter-spacing:0.3px;color:var(--gold-soft);}
+.header-text p{margin:0;font-size:0.74rem;color:var(--muted);}
+
+/* Views */
+.view{display:none;padding:16px;max-width:760px;margin:0 auto;animation:fadeIn .22s ease;}
+.view.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+/* Hero Banner */
+.hero{
+  background:linear-gradient(135deg,#1B1520 0%,#161214 55%,#0F1B17 100%);
+  border:1px solid rgba(212,175,55,0.38);
+  border-radius:20px;padding:20px 18px;margin-bottom:18px;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;top:-40px;right:-40px;width:150px;height:150px;
+  background:radial-gradient(circle,rgba(212,175,55,0.22),transparent 70%);pointer-events:none;
+}
+.hero-badge{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(206,17,38,0.2);border:1px solid rgba(206,17,38,0.55);color:#FF8B98;font-size:0.7rem;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;margin-bottom:10px;}
+.hero h2{margin:0 0 8px;font-size:1.45rem;line-height:1.2;color:#FFF;}
+.hero p{margin:0;font-size:0.9rem;color:#CFCFE0;}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;}
+.stat-box{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:10px 8px;text-align:center;}
+.stat-num{font-size:1.15rem;font-weight:800;color:var(--gold);}
+.stat-lbl{font-size:0.68rem;color:var(--muted);margin-top:2px;}
+
+/* Cards & Eras */
+.section-title{font-size:1.05rem;font-weight:800;margin:18px 0 10px;color:var(--gold-soft);display:flex;align-items:center;gap:8px;}
+.era-card{
+  background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--gold);
+  border-radius:var(--radius);padding:15px;margin-bottom:12px;
+}
+.era-card.green{border-left-color:var(--emerald);}
+.era-card.red{border-left-color:var(--crimson);}
+.era-tag{font-size:0.7rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.5px;}
+.era-card h3{margin:4px 0 6px;font-size:1.02rem;color:#FFF;}
+.era-card p{margin:0;font-size:0.86rem;color:#CBCBDC;}
+
+/* Search & Filter */
+.search-box{
+  width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);font-size:0.9rem;margin-bottom:10px;outline:none;
+}
+.search-box:focus{border-color:var(--gold);}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;scrollbar-width:none;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{
+  flex-shrink:0;padding:6px 12px;border-radius:999px;border:1px solid var(--border);
+  background:var(--surface);color:var(--muted);font-size:0.78rem;font-weight:600;cursor:pointer;
+}
+.chip.active{background:var(--gold);color:#121212;border-color:var(--gold);}
+
+/* Legend Cards */
+.legend-grid{display:grid;grid-template-columns:1fr;gap:10px;}
+.legend-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;
+  transition:transform .12s ease,border-color .15s ease;
+}
+.legend-card:active{transform:scale(0.985);}
+.legend-avatar{
+  width:46px;height:46px;border-radius:12px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--crimson),#6D0B17);
+  border:1px solid rgba(212,175,55,0.5);
+  display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--gold-soft);font-size:0.95rem;
+}
+.legend-avatar.emerald{background:linear-gradient(135deg,var(--emerald),#023A28);}
+.legend-avatar.gold{background:linear-gradient(135deg,#8F7218,#4B3B0A);}
+.legend-info{flex:1;min-width:0;}
+.legend-info h4{margin:0;font-size:0.98rem;color:#FFF;}
+.legend-info .sub{font-size:0.76rem;color:var(--gold);margin-top:2px;}
+.legend-info .ach{font-size:0.76rem;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fav-btn{
+  background:transparent;border:1px solid var(--border);color:var(--muted);
+  width:36px;height:36px;border-radius:10px;font-size:1.05rem;cursor:pointer;flex-shrink:0;
+}
+.fav-btn.saved{color:#FF4B5C;border-color:rgba(255,75,92,0.5);background:rgba(255,75,92,0.12);}
+
+/* Match Cards */
+.match-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:15px;margin-bottom:12px;
+}
+.match-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;}
+.match-event{font-size:0.72rem;font-weight:700;color:var(--gold);text-transform:uppercase;}
+.match-year{font-size:0.7rem;padding:2px 8px;border-radius:999px;background:var(--surface2);color:var(--muted);}
+.match-card h3{margin:0 0 6px;font-size:1rem;color:#FFF;}
+.match-stip{font-size:0.76rem;color:#7FD8B4;margin-bottom:8px;font-weight:600;}
+.match-summary{font-size:0.86rem;color:#D0D0DF;margin:0 0 10px;}
+.match-result{font-size:0.8rem;padding:8px 10px;border-radius:10px;background:rgba(212,175,55,0.09);border:1px solid rgba(212,175,55,0.28);color:var(--gold-soft);}
+
+/* Timeline */
+.timeline{position:relative;padding-left:22px;margin-top:8px;}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--emerald),var(--gold),var(--crimson));}
+.tl-item{position:relative;margin-bottom:14px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;}
+.tl-item::before{content:"";position:absolute;left:-20px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--bg);}
+.tl-year{font-size:0.75rem;font-weight:800;color:var(--gold);}
+.tl-item h4{margin:2px 0 4px;font-size:0.94rem;color:#FFF;}
+.tl-item p{margin:0;font-size:0.82rem;color:#C8C8D8;}
+
+/* Quiz */
+.quiz-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px;}
+.quiz-meta{display:flex;justify-content:space-between;font-size:0.78rem;color:var(--muted);margin-bottom:12px;}
+.quiz-q{font-size:1.06rem;font-weight:700;color:#FFF;margin:0 0 14px;}
+.quiz-opt{
+  display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:9px;
+  border-radius:12px;border:1px solid var(--border);background:var(--surface2);
+  color:var(--text);font-size:0.9rem;cursor:pointer;
+}
+.quiz-opt.correct{background:rgba(0,104,71,0.35);border-color:#26B581;color:#FFF;}
+.quiz-opt.wrong{background:rgba(206,17,38,0.32);border-color:#FF5B6D;color:#FFF;}
+.primary-btn{
+  width:100%;padding:12px;border-radius:12px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--gold),#A9821E);color:#121212;font-weight:800;font-size:0.94rem;margin-top:8px;
+}
+
+/* Modal */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,0.78);z-index:80;
+  display:none;align-items:flex-end;justify-content:center;padding:12px;
+}
+.modal-backdrop.open{display:flex;}
+.modal-sheet{
+  background:var(--surface);border:1px solid rgba(212,175,55,0.45);border-radius:22px;
+  width:100%;max-width:600px;max-height:84vh;overflow-y:auto;padding:20px;
+}
+.modal-close{float:right;background:var(--surface2);border:1px solid var(--border);color:#FFF;border-radius:10px;padding:6px 12px;cursor:pointer;font-weight:700;}
+.modal-sheet h2{margin:0 0 4px;font-size:1.3rem;color:var(--gold-soft);}
+.modal-kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;}
+.kv{background:var(--surface2);border-radius:10px;padding:8px 10px;}
+.kv span{display:block;font-size:0.68rem;color:var(--muted);text-transform:uppercase;}
+.kv strong{font-size:0.84rem;color:#FFF;}
+.modal-story{font-size:0.9rem;color:#DADAE6;line-height:1.6;}
+
+/* Bottom Nav */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:50;
+  background:rgba(17,17,24,0.96);backdrop-filter:blur(12px);
+  border-top:1px solid var(--border);
+  display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px 10px;
+}
+.nav-btn{
+  background:transparent;border:none;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:0.67rem;font-weight:600;cursor:pointer;padding:6px 2px;
+}
+.nav-btn .ico{font-size:1.2rem;line-height:1;}
+.nav-btn.active{color:var(--gold-soft);}
+</style>
+</head>
+<body>
+
+<div class="tricolor-bar"></div>
+<header class="app-header">
+  <img class="header-icon" src="data:image/jpeg;base64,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" alt="Ícono Lucha Libre">
+  <div class="header-text">
+    <h1>Leyenda Mexicana WWE</h1>
+    <p>De la WWWF al presente • Historia, leyendas y luchas</p>
+  </div>
+</header>
+
+<!-- VISTA 1: LA LEYENDA / HISTORIA -->
+<section id="view-historia" class="view active">
+  <div class="hero">
+    <span class="hero-badge">Crónica Oficial • WWWF &amp; WWE</span>
+    <h2>La Leyenda de los Mexicanos en la WWE</h2>
+    <p>Más de medio siglo de máscaras, vuelos imposibles, dinastías legendarias y triunfos históricos que conquistaron el Madison Square Garden, WrestleMania y cada rincón del mundo.</p>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-num">50+</div><div class="stat-lbl">Años de historia</div></div>
+      <div class="stat-box"><div class="stat-num" id="stat-legends">18</div><div class="stat-lbl">Leyendas</div></div>
+      <div class="stat-box"><div class="stat-num" id="stat-matches">10</div><div class="stat-lbl">Luchas clave</div></div>
+    </div>
+  </div>
+
+  <div class="section-title">Capítulo por Capítulo</div>
+
+  <div class="era-card green">
+    <div class="era-tag">Capítulo I • Años 1970 (Era WWWF)</div>
+    <h3>El Hombre de las Mil Máscaras abre la puerta</h3>
+    <p>En la época de la <strong>WWWF</strong> (World Wide Wrestling Federation), las comisiones atléticas en Nueva York miraban con escepticismo la lucha enmascarada. <strong>Mil Máscaras</strong> rompió esa barrera al convertirse en el primer luchador mexicano y primer enmascarado en competir en el mítico <strong>Madison Square Garden</strong>. Su porte atlético, respeto por la tradición y su icónica plancha lo transformaron en embajador eterno de la lucha libre mexicana en Estados Unidos y Japón.</p>
+  </div>
+
+  <div class="era-card">
+    <div class="era-tag">Capítulo II • Años 1980 – 1990</div>
+    <h3>Pioneros mexicoamericanos y el primer vuelo</h3>
+    <p>Durante los ochenta, <strong>Tito Santana</strong> elevó el orgullo hispano conquistando en dos ocasiones el Campeonato Intercontinental de la WWF. En 1997, Mil Máscaras volvió a hacer historia participando en el <strong>Royal Rumble</strong>, mientras que a inicios del 2000 el joven mexicano <strong>Essa Ríos</strong> (Mr. Águila) sorprendió al mundo al ganar el Campeonato de Peso Ligero de la WWF con espectaculares movimientos aéreos.</p>
+  </div>
+
+  <div class="era-card red">
+    <div class="era-tag">Capítulo III • 2002 – 2008 (Edad de Oro)</div>
+    <h3>Eddie Guerrero, Rey Mysterio y Los Mexicools</h3>
+    <p>La década del 2000 cambió la historia para siempre. <strong>Eddie Guerrero</strong> —"Latino Heat"— conquistó el corazón del público con su carisma y frase <em>"I Lie! I Cheat! I Steal!"</em>, derrotando a Brock Lesnar en <strong>No Way Out 2004</strong> para ganar el Campeonato de la WWE. Dos años después, su hermano del alma <strong>Rey Mysterio</strong> tocó la cima ganando el Campeonato Mundial Pesado en <strong>WrestleMania 22</strong>. En paralelo, <strong>Chavo Guerrero Sr.</strong>, <strong>Chavo Guerrero Jr.</strong> y el trío <strong>Los Mexicools</strong> (Juventud Guerrera, Psicosis y Super Crazy) llenaron SmackDown de sabor mexicano y estilo crucero.</p>
+  </div>
+
+  <div class="era-card">
+    <div class="era-tag">Capítulo IV • 2010 – 2020</div>
+    <h3>El aristócrata, la máscara y la nueva ola</h3>
+    <p>El potosino <strong>Alberto Del Río</strong> —sobrino de Mil Máscaras— se convirtió en uno de los mexicanos más condecorados en el extranjero: ganó el Royal Rumble de 40 hombres en 2011, el Campeonato de la WWE y el Campeonato Mundial Pesado. Junto a él, <strong>Sin Cara</strong> y <strong>Kalisto</strong> formaron Lucha Dragons y brillaron en NXT y el elenco principal, seguidos por figuras técnicas y carismáticas como <strong>Andrade</strong> (Campeón de NXT y de EE. UU.), <strong>Ángel Garza</strong>, <strong>Gran Metalik</strong> y <strong>Santos Escobar</strong>.</p>
+  </div>
+
+  <div class="era-card green">
+    <div class="era-tag">Capítulo V • 2023 – 2026 (Nueva Era)</div>
+    <h3>El renacimiento mexicano en WWE</h3>
+    <p>Con el legado vivo de <strong>Rey Mysterio</strong> y la rivalidad generacional contra su hijo <strong>Dominik Mysterio</strong>, una nueva generación irrumpió con fuerza. El debut de <strong>Penta</strong> en <em>Raw</em> en enero de 2025 ante Chad Gable marcó el inicio de una etapa explosiva que pronto incluyó a <strong>Rey Fénix</strong> y al espectacular <strong>Dragon Lee</strong>, protagonizando combates estelares y consolidando la alianza entre la lucha libre mexicana y WWE.</p>
+  </div>
+</section>
+
+<!-- VISTA 2: LEYENDAS -->
+<section id="view-leyendas" class="view">
+  <div class="section-title">Directorio de Leyendas</div>
+  <input id="search-legend" class="search-box" type="text" placeholder="Buscar luchador, apodo o logro...">
+  <div class="chips" id="legend-chips">
+    <button class="chip active" data-filter="todos">Todos</button>
+    <button class="chip" data-filter="WWWF">WWWF / Clásicos</button>
+    <button class="chip" data-filter="Dorada">Edad de Oro</button>
+    <button class="chip" data-filter="Moderna">2010–2020</button>
+    <button class="chip" data-filter="Nueva">Nueva Era</button>
+    <button class="chip" data-filter="favs">Favoritos</button>
+  </div>
+  <div id="legend-list" class="legend-grid"></div>
+</section>
+
+<!-- VISTA 3: LUCHAS -->
+<section id="view-luchas" class="view">
+  <div class="section-title">Luchas Históricas y Resúmenes</div>
+  <p style="margin:-4px 0 12px;font-size:0.84rem;color:var(--muted);">Los combates que definieron la huella mexicana en WWWF y WWE, resumidos paso a paso.</p>
+  <div id="match-list"></div>
+</section>
+
+<!-- VISTA 4: LÍNEA DE TIEMPO -->
+<section id="view-timeline" class="view">
+  <div class="section-title">Línea de Tiempo (1970 – 2026)</div>
+  <div id="timeline-list" class="timeline"></div>
+</section>
+
+<!-- VISTA 5: QUIZ -->
+<section id="view-quiz" class="view">
+  <div class="section-title">Reto de Conocimiento</div>
+  <div class="quiz-card" id="quiz-container"></div>
+</section>
+
+<!-- MODAL DETALLE LEYENDA -->
+<div class="modal-backdrop" id="legend-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-sheet">
+    <button class="modal-close" onclick="closeModal()">Cerrar</button>
+    <h2 id="m-name"></h2>
+    <div id="m-nick" style="font-size:0.84rem;color:var(--crimson);font-weight:700;margin-bottom:6px;"></div>
+    <div class="modal-kv">
+      <div class="kv"><span>Origen</span><strong id="m-origin"></strong></div>
+      <div class="kv"><span>Época</span><strong id="m-era"></strong></div>
+      <div class="kv"><span>Movimiento Clave</span><strong id="m-move"></strong></div>
+      <div class="kv"><span>Logros Principales</span><strong id="m-ach"></strong></div>
+    </div>
+    <div class="modal-story" id="m-story"></div>
+  </div>
+</div>
+
+<!-- BARRA DE NAVEGACIÓN INFERIOR -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-view="historia"><span class="ico">📜</span>Historia</button>
+  <button class="nav-btn" data-view="leyendas"><span class="ico">🎭</span>Leyendas</button>
+  <button class="nav-btn" data-view="luchas"><span class="ico">🏆</span>Luchas</button>
+  <button class="nav-btn" data-view="timeline"><span class="ico">⏳</span>Épocas</button>
+  <button class="nav-btn" data-view="quiz"><span class="ico">🔥</span>Quiz</button>
+</nav>
+
+<script>
+const LEGENDS = [
+  {id:"mil-mascaras",name:"Mil Máscaras",nick:"El Hombre de las Mil Máscaras",initials:"MM",color:"emerald",era:"WWWF",eraLabel:"WWWF / Clásicos",origin:"San Luis Potosí, México",move:"Plancha",ach:"1.er enmascarado en MSG • Hall of Fame 2012",story:"Nacido en San Luis Potosí en 1942 y debutante en 1963, Mil Máscaras es la piedra angular de la lucha libre mexicana internacional. Fue el primer mexicano y el primer enmascarado en presentarse en el Madison Square Garden bajo la bandera de la WWWF, cambiando para siempre la percepción del estilo aéreo en Norteamérica. También compitió en el Royal Rumble de 1997 y fue exaltado al Salón de la Fama de WWE en 2012 por su sobrino Alberto Del Río. Nunca perdió su máscara en una lucha de apuestas."},
+  {id:"tito-santana",name:"Tito Santana",nick:"El Matador",initials:"TS",color:"gold",era:"WWWF",eraLabel:"WWWF / Clásicos",origin:"Mission, Texas (raíces mexicanas)",move:"Flying Forearm",ach:"2x Campeón Intercontinental • Hall of Fame",story:"Uno de los grandes pioneros hispanos durante la explosión de la WWF en los años ochenta. Tito Santana representó con orgullo sus raíces mexicanas ante millones de aficionados, conquistando en dos ocasiones el Campeonato Intercontinental y siendo un pilar inolvidable de las primeras ediciones de WrestleMania."},
+  {id:"essa-rios",name:"Essa Ríos (Mr. Águila)",nick:"La promesa voladora",initials:"ER",color:"crimson",era:"WWWF",eraLabel:"WWWF / Clásicos",origin:"Ciudad de México",move:"Moonsault",ach:"Campeón de Peso Ligero WWF (2000)",story:"Con apenas 18 años irrumpió en la WWF y demostró el vértigo acrobático de la escuela mexicana. En el año 2000 capturó el Campeonato de Peso Ligero frente a Taka Michinoku, abriendo espacio para una generación más atlética y rápida en la empresa."},
+  {id:"eddie-guerrero",name:"Eddie Guerrero",nick:"Latino Heat",initials:"EG",color:"gold",era:"Dorada",eraLabel:"Edad de Oro",origin:"El Paso, Texas (dinastía mexicana)",move:"Frog Splash",ach:"Campeón de la WWE • Grand Slam • Hall of Fame",story:"Miembro de la ilustre dinastía Guerrero, Eddie combinó técnica impecable, picardía inolvidable y una conexión emocional única con el público gracias a su lema 'I Lie! I Cheat! I Steal!'. El 15 de febrero de 2004, en No Way Out, derrotó a Brock Lesnar para convertirse en Campeón de la WWE. Falleció trágicamente en 2005, dejando un legado inmortal que inspira a todos los luchadores latinos hasta hoy."},
+  {id:"rey-mysterio",name:"Rey Mysterio",nick:"El Maestro del 619",initials:"RM",color:"emerald",era:"Dorada",eraLabel:"Edad de Oro",origin:"San Diego, CA (raíces mexicanas)",move:"619 / West Coast Pop",ach:"2x Campeón Mundial • 14 títulos en WWE",story:"El enmascarado más influyente de la era moderna. Formado en la escuela de Tijuana, Rey Mysterio demostró que el tamaño nunca limita a un corazón gigante. Ganó dos veces el Campeonato Mundial en WWE —incluyendo su emotivo triunfo en WrestleMania 22— además de múltiples campeonatos en pareja junto a Eddie Guerrero y coronas de Estados Unidos, Intercontinental y Crucero."},
+  {id:"chavo-sr",name:"Chavo Guerrero Sr.",nick:"Chavo Classic",initials:"CS",color:"crimson",era:"Dorada",eraLabel:"Edad de Oro",origin:"El Paso, Texas (dinastía mexicana)",move:"Gory Special",ach:"Campeón Crucero de la WWE (2004)",story:"Patriarca respetado de la familia Guerrero y figura histórica en la lucha mundial. En 2004 sorprendió al universo de WWE al conquistar el Campeonato Crucero durante la rivalidad familiar en SmackDown."},
+  {id:"chavo-jr",name:"Chavo Guerrero Jr.",nick:"Herencia Guerrero",initials:"CJ",color:"gold",era:"Dorada",eraLabel:"Edad de Oro",origin:"El Paso, Texas",move:"Frog Splash / Brainbuster",ach:"Campeón de Parejas WWE y Campeón de ECW",story:"Sobrino de Eddie Guerrero y pieza clave de SmackDown y ECW durante los años 2000. Ganó múltiples campeonatos en pareja junto a Eddie (Los Guerreros) y conquistó el título máximo de la marca ECW."},
+  {id:"juventud",name:"Juventud Guerrera",nick:"The Juice",initials:"JG",color:"emerald",era:"Dorada",eraLabel:"Edad de Oro",origin:"Ciudad de México",move:"450 Splash",ach:"Campeón Crucero de la WWE",story:"Integrante de Los Mexicools y uno de los voladores más audaces de los años noventa y dos mil. Su 450 Splash y estilo eléctrico le permitieron conquistar el Campeonato Crucero de WWE."},
+  {id:"psicosis",name:"Psicosis",nick:"El ex-enmascarado extremo",initials:"PS",color:"crimson",era:"Dorada",eraLabel:"Edad de Oro",origin:"Tijuana, Baja California",move:"Guillotine Leg Drop",ach:"Estrella de Los Mexicools en SmackDown",story:"Veterano de grandes batallas en México y WCW, Psicosis formó parte de Los Mexicools junto a Juventud Guerrera y Super Crazy, protagonizando espectaculares luchas de parejas contra duplas como Paul London y Brian Kendrick."},
+  {id:"super-crazy",name:"Super Crazy",nick:"El Loco de Tulancingo",initials:"SC",color:"emerald",era:"Dorada",eraLabel:"Edad de Oro",origin:"Tulancingo, Hidalgo",move:"Moonsault triple",ach:"Ícono de ECW y Los Mexicools",story:"Famoso por su resistencia y vuelos desde cualquier altura, Super Crazy se ganó el cariño inmediato del público estadounidense tanto en su etapa de ECW como durante su paso por SmackDown y Raw junto a Los Mexicools."},
+  {id:"alberto",name:"Alberto Del Río",nick:"La Esencia de la Excelencia",initials:"AD",color:"gold",era:"Moderna",eraLabel:"2010–2020",origin:"San Luis Potosí, México",move:"Cross Armbreaker",ach:"Campeón WWE • Peso Pesado • Royal Rumble 2011",story:"Hijo de Dos Caras y sobrino de Mil Máscaras. Con un estilo elegante y gran formación en lucha amateur, Alberto Del Río se coronó en el Royal Rumble de 40 hombres de 2011 y conquistó tanto el Campeonato de la WWE como el Campeonato Mundial Pesado, convirtiéndose en el mexicano con mayor palmarés en la empresa desde su tío."},
+  {id:"sin-cara",name:"Sin Cara",nick:"El símbolo de la máscara",initials:"SC",color:"emerald",era:"Moderna",eraLabel:"2010–2020",origin:"Ciudad de México",move:"Senton Bomb",ach:"Campeón de Parejas de NXT (Lucha Dragons)",story:"La llegada de Sin Cara simbolizó la apuesta global de WWE por la máscara mexicana moderna. Junto a Kalisto formó The Lucha Dragons, conquistando los Campeonatos de Parejas de NXT y animando el elenco principal con duelos aéreos."},
+  {id:"kalisto",name:"Kalisto",nick:"¡Lucha! ¡Lucha!",initials:"KL",color:"crimson",era:"Moderna",eraLabel:"2010–2020",origin:"Chicago, IL (raíces mexicanas)",move:"Salida del Sol",ach:"Campeón de EE. UU. • Crucero • Parejas NXT",story:"Con agilidad vertiginosa y el grito de guerra 'Lucha! Lucha!', Kalisto fue campeón de parejas en NXT junto a Sin Cara y posteriormente sorprendió venciendo a Alberto Del Río para convertirse en Campeón de los Estados Unidos."},
+  {id:"andrade",name:"Andrade",nick:"El Ídolo",initials:"AN",color:"gold",era:"Moderna",eraLabel:"2010–2020",origin:"Gómez Palacio, Durango",move:"Hammerlock DDT",ach:"Campeón de NXT • Campeón de EE. UU.",story:"Tercera generación de luchadores mexicanos (dinastía Brillante). Andrade demostró un nivel técnico extraordinario en NXT, donde conquistó el campeonato máximo de la marca antes de ganar también el Campeonato de los Estados Unidos en el elenco principal."},
+  {id:"angel-garza",name:"Ángel Garza",nick:"El galán regio",initials:"AG",color:"crimson",era:"Moderna",eraLabel:"2010–2020",origin:"Monterrey, Nuevo León",move:"Wing Clipper",ach:"Campeón Crucero de NXT",story:"Sobrino del recordado Héctor Garza. Su carisma desbordante y talento en el ring lo llevaron a conquistar el Campeonato Crucero de NXT y consolidarse como una presencia constante en Raw y SmackDown."},
+  {id:"santos-escobar",name:"Santos Escobar",nick:"El Emperador de la Lucha",initials:"SE",color:"gold",era:"Moderna",eraLabel:"2010–2020",origin:"Ciudad de México",move:"Phantom Driver",ach:"Campeón Crucero de NXT",story:"Hijo del legendario El Fantasma. Al frente de Legado del Fantasma defendió la tradición con elegancia y autoridad, ganando el Campeonato Crucero de NXT y protagonizando intensas rivalidades en SmackDown."},
+  {id:"gran-metalik",name:"Gran Metalik",nick:"El Rey de las Cuerdas",initials:"GM",color:"emerald",era:"Moderna",eraLabel:"2010–2020",origin:"Guadalajara, Jalisco",move:"Metalik Driver",ach:"Finalista Cruiserweight Classic • Campeón 24/7",story:"Reconocido por su equilibrio prodigioso caminando sobre la tercera cuerda, Gran Metalik llegó hasta la final del Cruiserweight Classic de 2016 y representó a Lucha House Party en Raw y SmackDown."},
+  {id:"dominik",name:"Dominik Mysterio",nick:"Dirty Dom",initials:"DM",color:"crimson",era:"Nueva",eraLabel:"Nueva Era",origin:"San Diego, CA (dinastía mexicana)",move:"Frog Splash",ach:"Estrella en WWE y Triplemanía 2026",story:"Hijo de Rey Mysterio y heredero de una historia única dentro del cuadrilátero. Tras debutar junto a su padre, su giro rudo lo convirtió en una de las figuras más comentadas de la empresa, protagonizando combates estelares ante su propio padre, Penta y Dragon Lee, además de apariciones destacadas en AAA Triplemanía 2026."},
+  {id:"dragon-lee",name:"Dragon Lee",nick:"El futuro enmascarado",initials:"DL",color:"emerald",era:"Nueva",eraLabel:"Nueva Era",origin:"Tala, Jalisco",move:"Operation Dragon",ach:"Pilar de la Nueva Era mexicana en Raw",story:"Considerado por muchos como el heredero natural de la máscara dorada en WWE. Su velocidad, entrega y respeto por la lucha libre mexicana lo llevaron a compartir equipo y grandes combates con Rey Mysterio, Penta y Dominik Mysterio."},
+  {id:"penta",name:"Penta",nick:"Cero Miedo",initials:"PT",color:"gold",era:"Nueva",eraLabel:"Nueva Era",origin:"Ecatepec, Estado de México",move:"Penta Driver / Sacrifice",ach:"Debut explosivo en Raw (2025) y estelarista",story:"Con su inconfundible grito '¡Cero Miedo!', Penta irrumpió en WWE Raw el 13 de enero de 2025 derrotando a Chad Gable. Su intensidad y magnetismo lo catapultaron rápidamente a enfrentamientos de alto calibre frente a Seth Rollins, Roman Reigns, Dominik Mysterio y Dragon Lee."},
+  {id:"rey-fenix",name:"Rey Fénix",nick:"El Ave de Fuego",initials:"RF",color:"crimson",era:"Nueva",eraLabel:"Nueva Era",origin:"Ecatepec, Estado de México",move:"Fire Thunder Driver",ach:"Reunión con Penta en la nueva era WWE",story:"Hermano de Penta y uno de los luchadores aéreos más espectaculares del planeta. Su llegada al elenco principal de WWE reactivó la magia de los duelos acrobáticos de alto impacto junto a Penta en SmackDown y Raw."}
+];
+
+const MATCHES = [
+  {event:"WWWF • Madison Square Garden",year:"1978",title:"Mil Máscaras vs. Golden Terror",stip:"Lucha de Apuestas (Máscara vs. Máscara)",summary:"En el templo sagrado de la lucha libre estadounidense, Mil Máscaras defendió el honor de la máscara mexicana frente al imponente Golden Terror. Ante un Madison Square Garden encendido, el potosino mostró su dominio técnico y resistencia antes de ejecutar su plancha definitiva.",result:"Ganador: Mil Máscaras — conservó su invicto en apuestas y consolidó la leyenda mexicana en la WWWF."},
+  {event:"WWF Royal Rumble",year:"1997",title:"Mil Máscaras en la Batalla Real",stip:"Royal Rumble Match (30 hombres)",summary:"Más de dos décadas después de abrir camino en el MSG, Mil Máscaras regresó como leyenda invitada en el Royal Rumble de 1997 en San Antonio. Con su carisma intacto, deslumbró al público volando sobre la tercera cuerda para eliminarse a sí mismo tras castigar a su rival.",result:"Momento histórico: primera participación de una leyenda enmascarada mexicana clásica en un Royal Rumble."},
+  {event:"WWE No Way Out",year:"2004",title:"Eddie Guerrero vs. Brock Lesnar",stip:"Campeonato de la WWE",summary:"En el Cow Palace de Daly City, California, Eddie se midió contra el coloso Brock Lesnar. Pese a la brutal diferencia física, Guerrero resistió los castigos de Lesnar. En el momento decisivo, tras un F-5 frustrado, Eddie revirtió con un tornado DDT sobre el cinturón y voló desde el esquinero con su icónico Frog Splash.",result:"Ganador: Eddie Guerrero — nuevo Campeón de la WWE. Una de las celebraciones más emotivas en la historia."},
+  {event:"WWE SummerSlam",year:"2005",title:"Rey Mysterio vs. Eddie Guerrero",stip:"Lucha de Escaleras por la custodia de Dominik",summary:"Dos hermanos convertidos en rivales llevaron su drama personal al límite. Entre escaleras, vuelos arriesgados y el corazón partido de la afición, ambos dieron una lección de narrativa sobre el ring mientras el destino del pequeño Dominik pendía de un maletín en lo alto.",result:"Ganador: Rey Mysterio — tras descolgar el contrato con un esfuerzo épico."},
+  {event:"WWE WrestleMania 22",year:"2006",title:"Rey Mysterio vs. Randy Orton vs. Kurt Angle",stip:"Triple Amenaza • Campeonato Mundial Pesado",summary:"Con el alma de Eddie Guerrero presente en cada movimiento, Rey Mysterio llegó a la vitrina de los inmortales como el gran desfavorecido. Frente a dos máquinas como Angle y Orton, Rey conectó su 619 y un West Coast Pop sobre Orton para hacer estallar la arena.",result:"Ganador: Rey Mysterio — conquistó su primer Campeonato Mundial Pesado en WrestleMania."},
+  {event:"WWE Royal Rumble",year:"2011",title:"Alberto Del Río conquista el Rumble de 40",stip:"Royal Rumble Match (40 hombres)",summary:"En la edición más grande realizada hasta entonces, 'El Aristócrata' mexicano entró en el puesto 38, resistió el empuje final y eliminó por último a Santino Marella para asegurar su boleto estelar a WrestleMania.",result:"Ganador: Alberto Del Río — primer luchador nacido en México en ganar un Royal Rumble."},
+  {event:"WWE Raw / PPV",year:"2016",title:"Kalisto vs. Alberto Del Río",stip:"Campeonato de los Estados Unidos",summary:"Un choque generacional entre dos escuelas mexicanas: la fuerza y técnica de Alberto Del Río frente a la agilidad eléctrica de Kalisto. El enmascarado aprovechó un resquicio para ejecutar la 'Salida del Sol' y escribir una sorpresa inolvidable.",result:"Ganador: Kalisto — nuevo Campeón de los Estados Unidos."},
+  {event:"WWE WrestleMania 39",year:"2023",title:"Rey Mysterio vs. Dominik Mysterio",stip:"Duelo Padre vs. Hijo",summary:"Una rivalidad familiar que atrapó al mundo entero culminó en Hollywood. Rey entró homenajeando a Eddie Guerrero en un lowrider; tras meses de paciencia frente a las faltas de respeto de su hijo, el maestro del 619 aplicó su castigo clásico seguido de Frog Splash.",result:"Ganador: Rey Mysterio — triunfó el respeto y el legado familiar."},
+  {event:"WWE Raw",year:"2025",title:"Penta vs. Chad Gable (Debut)",stip:"Mano a mano • Estreno oficial en WWE",summary:"El 13 de enero de 2025, la arena vibró con el debut de Penta. Frente a un rival técnico de élite como Chad Gable, el mexicano impuso su estilo implacable, sacudió al público con el grito de '¡Cero Miedo!' y selló una victoria contundente.",result:"Ganador: Penta — inicio triunfal de la nueva era mexicana en Monday Night Raw."},
+  {event:"WWE Raw",year:"2026",title:"Penta vs. Dominik Mysterio vs. Dragon Lee",stip:"Triple Amenaza de alto voltaje",summary:"Tres rostros clave de la nueva era mexicana se encontraron frente a frente en un combate trepidante lleno de vuelos, contras y orgullo nacional. El choque simbolizó cómo la lucha libre mexicana pasó de ser una rareza a protagonizar el presente de la empresa.",result:"Combate emblemático de la generación 2025–2026 en WWE Raw."}
+];
+
+const TIMELINE = [
+  {year:"Años 1970",title:"La conquista del Madison Square Garden",desc:"Mil Máscaras debuta en la WWWF y se convierte en el primer luchador enmascarado y mexicano en competir en el MSG."},
+  {year:"Años 1980",title:"Tito Santana brilla en WWF",desc:"La leyenda mexicoamericana conquista dos veces el Campeonato Intercontinental."},
+  {year:"1997",title:"Mil Máscaras en el Royal Rumble",desc:"Regreso icónico a la Batalla Real en San Antonio."},
+  {year:"2000",title:"Essa Ríos, Campeón de Peso Ligero",desc:"El joven aéreo mexicano captura el título ligero en la WWF."},
+  {year:"2004",title:"Eddie Guerrero toca la cima",desc:"Derrota a Brock Lesnar en No Way Out 2004 y conquista el Campeonato de la WWE."},
+  {year:"2005",title:"Los Mexicools y SummerSlam",desc:"Juventud Guerrera, Psicosis y Super Crazy llegan a SmackDown; Rey y Eddie protagonizan su histórica lucha de escaleras."},
+  {year:"2006",title:"Rey Mysterio en WrestleMania 22",desc:"Gana el Campeonato Mundial Pesado dedicando la victoria a Eddie Guerrero."},
+  {year:"2011",title:"Alberto Del Río gana el Royal Rumble",desc:"Primer nacido en México en vencer la Batalla Real (edición de 40 hombres) y futuro Campeón WWE."},
+  {year:"2012",title:"Mil Máscaras al Salón de la Fama",desc:"Inducido en la Clase 2012 por su sobrino Alberto Del Río."},
+  {year:"2016–2020",title:"Kalisto, Andrade, Ángel Garza y Santos Escobar",desc:"Una ola de talento mexicano conquista títulos en NXT y el elenco principal."},
+  {year:"2023",title:"Padre vs. Hijo en WrestleMania 39",desc:"Rey Mysterio vence a Dominik Mysterio en una lucha inolvidable."},
+  {year:"2025–2026",title:"La Era ¡Cero Miedo!",desc:"Penta debuta en Raw (enero 2025), Rey Fénix y Dragon Lee se suman al protagonismo y Dominik brilla tanto en WWE como en Triplemanía 2026."}
+];
+
+const QUIZ = [
+  {q:"¿Quién fue el primer luchador mexicano y primer enmascarado en competir en el Madison Square Garden bajo la WWWF?",opts:["Eddie Guerrero","Mil Máscaras","Tito Santana","Rey Mysterio"],a:1},
+  {q:"¿A quién derrotó Eddie Guerrero en No Way Out 2004 para ganar el Campeonato de la WWE?",opts:["Kurt Angle","John Cena","Brock Lesnar","Randy Orton"],a:2},
+  {q:"¿Qué frase inmortalizó a Eddie Guerrero en WWE?",opts:["¡Cero Miedo!","I Lie! I Cheat! I Steal!","¡Lucha! ¡Lucha!","Rest in Peace"],a:1},
+  {q:"¿En qué WrestleMania ganó Rey Mysterio su primer Campeonato Mundial Pesado?",opts:["WrestleMania XX","WrestleMania 21","WrestleMania 22","WrestleMania 39"],a:2},
+  {q:"¿Quién indujo a Mil Máscaras al Salón de la Fama de WWE en 2012?",opts:["Rey Mysterio","Alberto Del Río","Chavo Guerrero","Eddie Guerrero"],a:1},
+  {q:"¿Qué mexicano ganó el Royal Rumble de 40 hombres en 2011?",opts:["Sin Cara","Alberto Del Río","Kalisto","Andrade"],a:1},
+  {q:"¿Qué trío formaron Juventud Guerrera, Psicosis y Super Crazy en SmackDown?",opts:["Lucha Dragons","Los Mexicools","Legado del Fantasma","Lucha House Party"],a:1},
+  {q:"¿Qué luchador mexicano debutó en WWE Raw el 13 de enero de 2025 enfrentando a Chad Gable?",opts:["Andrade","Dragon Lee","Penta","Santos Escobar"],a:2},
+  {q:"¿Qué campeonato conquistó Essa Ríos (Mr. Águila) en la WWF en el año 2000?",opts:["Campeonato Intercontinental","Campeonato de Peso Ligero","Campeonato de Estados Unidos","Campeonato Europeo"],a:1},
+  {q:"¿Qué parentesco une a Mil Máscaras con Alberto Del Río?",opts:["Padre e hijo","Primos","Tío y sobrino","Hermanos"],a:2}
+];
+
+let favs = JSON.parse(localStorage.getItem("lm_favs") || "[]");
+let bestScore = parseInt(localStorage.getItem("lm_best") || "0", 10);
+let currentFilter = "todos";
+let quizIdx = 0, quizScore = 0, quizLocked = false;
+
+// Navegación
+document.querySelectorAll(".nav-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("view-"+btn.dataset.view).classList.add("active");
+    window.scrollTo({top:0,behavior:"instant"});
+  });
+});
+
+// Contadores hero
+document.getElementById("stat-legends").textContent = LEGENDS.length;
+document.getElementById("stat-matches").textContent = MATCHES.length;
+
+function renderLegends(){
+  const q = document.getElementById("search-legend").value.trim().toLowerCase();
+  const list = document.getElementById("legend-list");
+  const filtered = LEGENDS.filter(l=>{
+    const matchFilter = currentFilter==="todos" ? true : (currentFilter==="favs" ? favs.includes(l.id) : l.era===currentFilter);
+    const hay = (l.name+" "+l.nick+" "+l.ach+" "+l.origin).toLowerCase();
+    return matchFilter && (!q || hay.includes(q));
+  });
+  if(!filtered.length){
+    list.innerHTML = '<div style="text-align:center;color:var(--muted);padding:26px 10px;">No hay leyendas que coincidan con tu filtro.</div>';
+    return;
+  }
+  list.innerHTML = filtered.map(l=>{
+    const isFav = favs.includes(l.id);
+    return `<div class="legend-card" onclick="openLegend('${l.id}')">
+      <div class="legend-avatar ${l.color}">${l.initials}</div>
+      <div class="legend-info">
+        <h4>${l.name}</h4>
+        <div class="sub">${l.nick} • ${l.eraLabel}</div>
+        <div class="ach">${l.ach}</div>
+      </div>
+      <button class="fav-btn ${isFav?'saved':''}" onclick="toggleFav(event,'${l.id}')" aria-label="Favorito">${isFav?'❤':'♡'}</button>
+    </div>`;
+  }).join("");
+}
+
+function toggleFav(e, id){
+  e.stopPropagation();
+  if(favs.includes(id)) favs = favs.filter(x=>x!==id);
+  else favs.push(id);
+  localStorage.setItem("lm_favs", JSON.stringify(favs));
+  renderLegends();
+}
+
+function openLegend(id){
+  const l = LEGENDS.find(x=>x.id===id);
+  if(!l) return;
+  document.getElementById("m-name").textContent = l.name;
+  document.getElementById("m-nick").textContent = l.nick;
+  document.getElementById("m-origin").textContent = l.origin;
+  document.getElementById("m-era").textContent = l.eraLabel;
+  document.getElementById("m-move").textContent = l.move;
+  document.getElementById("m-ach").textContent = l.ach;
+  document.getElementById("m-story").textContent = l.story;
+  document.getElementById("legend-modal").classList.add("open");
+}
+
+function closeModal(){
+  document.getElementById("legend-modal").classList.remove("open");
+}
+
+document.getElementById("search-legend").addEventListener("input", renderLegends);
+document.querySelectorAll("#legend-chips .chip").forEach(c=>{
+  c.addEventListener("click",()=>{
+    document.querySelectorAll("#legend-chips .chip").forEach(x=>x.classList.remove("active"));
+    c.classList.add("active");
+    currentFilter = c.dataset.filter;
+    renderLegends();
+  });
+});
+
+// Luchas
+document.getElementById("match-list").innerHTML = MATCHES.map(m=>`
+  <article class="match-card">
+    <div class="match-top">
+      <span class="match-event">${m.event}</span>
+      <span class="match-year">${m.year}</span>
+    </div>
+    <h3>${m.title}</h3>
+    <div class="match-stip">${m.stip}</div>
+    <p class="match-summary">${m.summary}</p>
+    <div class="match-result">${m.result}</div>
+  </article>
+`).join("");
+
+// Timeline
+document.getElementById("timeline-list").innerHTML = TIMELINE.map(t=>`
+  <div class="tl-item">
+    <div class="tl-year">${t.year}</div>
+    <h4>${t.title}</h4>
+    <p>${t.desc}</p>
+  </div>
+`).join("");
+
+// Quiz
+function renderQuiz(){
+  const box = document.getElementById("quiz-container");
+  if(quizIdx >= QUIZ.length){
+    if(quizScore > bestScore){
+      bestScore = quizScore;
+      localStorage.setItem("lm_best", String(bestScore));
+    }
+    box.innerHTML = `
+      <div style="text-align:center;">
+        <div style="font-size:2.4rem;">🏆</div>
+        <h3 style="margin:6px 0;color:var(--gold-soft);">¡Reto Completado!</h3>
+        <p style="font-size:1rem;color:#FFF;">Tu puntuación: <strong>${quizScore} / ${QUIZ.length}</strong></p>
+        <p style="font-size:0.84rem;color:var(--muted);">Récord guardado en tu celular: ${bestScore} / ${QUIZ.length}</p>
+        <button class="primary-btn" onclick="restartQuiz()">Volver a jugar</button>
+      </div>`;
+    return;
+  }
+  const q = QUIZ[quizIdx];
+  quizLocked = false;
+  box.innerHTML = `
+    <div class="quiz-meta">
+      <span>Pregunta ${quizIdx+1} de ${QUIZ.length}</span>
+      <span>Puntos: ${quizScore} • Récord: ${bestScore}</span>
+    </div>
+    <p class="quiz-q">${q.q}</p>
+    ${q.opts.map((o,i)=>`<button class="quiz-opt" data-i="${i}" onclick="answerQuiz(this,${i})">${o}</button>`).join("")}
+    <div id="quiz-next"></div>`;
+}
+
+function answerQuiz(btn, i){
+  if(quizLocked) return;
+  quizLocked = true;
+  const q = QUIZ[quizIdx];
+  document.querySelectorAll(".quiz-opt").forEach((b,idx)=>{
+    if(idx===q.a) b.classList.add("correct");
+    else if(idx===i) b.classList.add("wrong");
+  });
+  if(i===q.a) quizScore++;
+  document.getElementById("quiz-next").innerHTML = `<button class="primary-btn" onclick="quizIdx++;renderQuiz();">${quizIdx+1<QUIZ.length?'Siguiente pregunta':'Ver resultado'}</button>`;
+}
+
+function restartQuiz(){
+  quizIdx = 0; quizScore = 0; renderQuiz();
+}
+
+renderLegends();
+renderQuiz();
+</script>
+</body>
+</html>
