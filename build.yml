@@ -52,7 +52,6 @@ jobs:
           cp themes.xml app/src/main/res/values/themes.xml
           cp index.html app/src/main/assets/index.html
 
-          # Generar iconos en todas las densidades desde ic_launcher.png
           if command -v convert >/dev/null 2>&1; then
             convert ic_launcher.png -resize 48x48 app/src/main/res/mipmap-mdpi/ic_launcher.png
             convert ic_launcher.png -resize 72x72 app/src/main/res/mipmap-hdpi/ic_launcher.png
